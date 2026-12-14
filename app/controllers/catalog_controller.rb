@@ -11,9 +11,7 @@ class CatalogController < ApplicationController # rubocop:disable Metrics/ClassL
   # We protect requests for searches, but not for show pages, so we can still
   # crawl ourselves and let well-behaved search engines index our content via
   # the sitemap.
-  before_action only: :index do |controller|
-    BotChallengePage::BotChallengePageController.bot_challenge_enforce_filter(controller, immediate: true)
-  end
+  bot_challenge only: :index
 
   configure_blacklight do |config|
     config.logo_link = 'https://library.stanford.edu/'
@@ -59,6 +57,7 @@ class CatalogController < ApplicationController # rubocop:disable Metrics/ClassL
       'collection.rows': 1
     }
 
+    config.advanced_search.enabled = false
     config.header_component = Header::HeaderComponent
     config.add_results_document_tool(:arclight_bookmark_control, component: Arclight::BookmarkComponent)
     config.add_results_collection_tool(:sort_widget)
@@ -68,6 +67,7 @@ class CatalogController < ApplicationController # rubocop:disable Metrics/ClassL
     # solr field configuration for search results/index views
     config.index.partials = %i[arclight_index_default]
     config.index.title_field = 'normalized_title_ssm'
+    config.index.html_title_field = 'normalized_title_ssm'
     config.index.display_type_field = 'level_ssm'
     config.index.document_component = Arclight::SearchResultComponent
     config.index.group_component = Arclight::GroupComponent
@@ -78,7 +78,8 @@ class CatalogController < ApplicationController # rubocop:disable Metrics/ClassL
     # config.index.thumbnail_field = 'thumbnail_path_ss'
 
     # solr field configuration for document/show views
-    # config.show.title_field = 'title_display'
+    config.show.title_field = 'normalized_title_ssm'
+    config.show.html_title_field = 'normalized_title_ssm'
     config.show.document_component = DocumentComponent
     config.show.sidebar_component = SidebarComponent
     config.show.breadcrumb_component = BreadcrumbHierarchyComponent
@@ -205,13 +206,6 @@ class CatalogController < ApplicationController # rubocop:disable Metrics/ClassL
       field.include_in_simple_select = true
     end
 
-    config.add_search_field 'within_collection' do |field|
-      field.include_in_simple_select = false
-      field.solr_parameters = {
-        fq: '-level_ssim:Collection'
-      }
-    end
-
     config.add_search_field 'full_text', label: 'Full Text' do |field|
       field.qt = 'search'
       field.solr_parameters = {
@@ -222,13 +216,14 @@ class CatalogController < ApplicationController # rubocop:disable Metrics/ClassL
 
     # These are the parameters passed through in search_state.params_for_search
     config.search_state_fields += %i[id group hierarchy_context original_document]
-    config.search_state_fields << { original_parents: [] }
 
     # "sort results by" select (pulldown)
     # label in pulldown is followed by the name of the SOLR field to sort by and
     # whether the sort is ascending or descending (it must be asc or desc
     # except in the relevancy case).
-    config.add_sort_field 'score desc, title_sort asc', label: 'relevance'
+    # When there's no relevance score (e.g. browsing by facet with no query), fall back
+    # to the order records appear in their finding aid (sort_isi), then title.
+    config.add_sort_field 'relevance', sort: 'score desc, sort_isi asc, title_sort asc', label: 'relevance'
     config.add_sort_field 'date_sort asc', label: 'date (ascending)'
     config.add_sort_field 'date_sort desc', label: 'date (descending)'
     config.add_sort_field 'creator_sort asc', label: 'creator (A-Z)'
@@ -249,7 +244,8 @@ class CatalogController < ApplicationController # rubocop:disable Metrics/ClassL
     # ===========================
 
     # Collection Show Page - Summary Section
-    config.add_summary_field 'creator_ssim', label: 'Creator'
+    config.add_summary_field 'creators', label: 'Creator', accessor: :creators_with_roles,
+                                         component: NamesWithRolesFieldComponent
     config.add_summary_field 'abstract_html_tesm', label: 'Abstract', helper_method: :render_html_tags
     config.add_summary_field 'extent_ssm', label: 'Extent'
     config.add_summary_field 'language_ssim', label: 'Language'
@@ -287,11 +283,8 @@ class CatalogController < ApplicationController # rubocop:disable Metrics/ClassL
       last_word_connector: '<br>'
     }
 
-    config.add_indexed_terms_field 'names_coll_ssim', label: 'Names', separator_options: {
-      words_connector: '<br>',
-      two_words_connector: '<br>',
-      last_word_connector: '<br>'
-    }
+    config.add_indexed_terms_field 'names_coll', label: 'Names', accessor: :names_coll_with_roles,
+                                                 component: NamesWithRolesFieldComponent
 
     config.add_indexed_terms_field 'places_ssim', label: 'Places', separator_options: {
       words_connector: '<br>',

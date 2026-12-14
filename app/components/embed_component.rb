@@ -7,7 +7,7 @@ class EmbedComponent < Arclight::EmbedComponent
 
   attr_reader :query_param
 
-  def initialize(document:, presenter:, **)
+  def initialize(presenter:, **)
     super
     # Save the search so we can pass it to the viewer for highlighting
     @query_param = presenter.view_context.search_state.query_param

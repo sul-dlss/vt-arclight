@@ -2,8 +2,8 @@
 
 # Customized oEmbed viewer that can pass extra parameters to sul-embed
 class OembedViewerComponent < Arclight::OembedViewerComponent
-  def initialize(resource:, document:, search:)
-    super(resource:, document:)
+  def initialize(resource:, document:, search:, **kwargs)
+    super(resource:, document:, **kwargs)
 
     @search = search
   end

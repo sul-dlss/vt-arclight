@@ -1,10 +1,12 @@
 <div id="embed" class="mb-4">
   <%= content_warning %>
-  <%= render OembedViewerComponent.with_collection(embeddable_resources, document: @document, search: query_param) %>
+  <% embeddable_resources.each do |resource| %>
+    <%= render OembedViewerComponent.new(resource: resource, document: @document, label: link_text(resource), search: query_param) %>
+  <% end %>
 
   <% linked_resources.each do |resource| %>
     <div class="al-digital-object">
-      <%= link_to(resource.label, resource.href) %>
+      <%= link_to(link_text(resource), resource.href) %>
     </div>
   <% end %>
 </div>

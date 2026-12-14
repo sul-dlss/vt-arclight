@@ -7,4 +7,10 @@ class MetadataAttributeComponent < Blacklight::MetadataFieldComponent
 
     @classes = classes + ["al-document-#{@field.key.dasherize}"]
   end
+
+  # Blacklight 9 renders field values as an array and only joins them when the
+  # field config asks for it, so join any multiple values here.
+  def rendered_value
+    safe_join(render_field_values, ', ')
+  end
 end

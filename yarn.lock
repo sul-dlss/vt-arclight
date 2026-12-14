@@ -85,19 +85,18 @@
     "@parcel/watcher-win32-arm64" "2.6.0"
     "@parcel/watcher-win32-x64" "2.6.0"
 
-arclight@^1.0.0:
-  version "1.6.0"
-  resolved "https://registry.yarnpkg.com/arclight/-/arclight-1.6.0.tgz#0716a4a75295d7b29770aa44ab7a72d492f5900b"
-  integrity sha512-0nTupa7p1cnNpFPrlzRD7rB89PtI1Rm2N0szxWmc16O3rGlZulEB0sfFxv8RvdvsK6zQKiqpmZc1OOZqWjkQzw==
+"arclight@github:projectblacklight/arclight#e88c65fe2f6cb5cf7a671649fa806e46f77ef660":
+  version "2.0.0-alpha"
+  resolved "https://codeload.github.com/projectblacklight/arclight/tar.gz/e88c65fe2f6cb5cf7a671649fa806e46f77ef660"
 
-blacklight-frontend@^8.2.2:
-  version "8.13.0"
-  resolved "https://registry.yarnpkg.com/blacklight-frontend/-/blacklight-frontend-8.13.0.tgz#0a492d8c48243101579c10801f341bb8a8cd7b88"
-  integrity sha512-0FOFUY9r9rreh7At4/44T6WGhHvqnBJNEsEqcTM8prDurZLG0Pn/wKFjfacHh7AWjQk9uUGzEOeiboGSXviSWg==
+blacklight-frontend@^9.0.0:
+  version "9.3.0"
+  resolved "https://registry.yarnpkg.com/blacklight-frontend/-/blacklight-frontend-9.3.0.tgz#5e12322232b72684a6a070fa358934d6258a278a"
+  integrity sha512-4X4IcdekQiLjNGWvikoS50Wznvu6QP97KZic5hCI+IIkCBb77rSoMvK+9zbYCa9aNsjIbFtNuC8tFzrh3kwIAQ==
   dependencies:
-    bootstrap ">=4.3.1 <6.0.0"
+    bootstrap ">=5.3.5 <6.0.0"
 
-"bootstrap@>=4.3.1 <6.0.0", bootstrap@^5.3.3:
+"bootstrap@>=5.3.5 <6.0.0", bootstrap@^5.3.3:
   version "5.3.9"
   resolved "https://registry.yarnpkg.com/bootstrap/-/bootstrap-5.3.9.tgz#08e4c0e371fc43ab2c501cd2d3be445739cd8b13"
   integrity sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==
