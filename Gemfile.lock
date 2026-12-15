@@ -1,17 +1,3 @@
-GIT
-  remote: https://github.com/projectblacklight/arclight.git
-  revision: e88c65fe2f6cb5cf7a671649fa806e46f77ef660
-  branch: main
-  specs:
-    arclight (2.0.0.alpha)
-      benchmark
-      blacklight (>= 9.0.0, < 10)
-      gretel
-      rails (>= 8.1, < 9)
-      traject (~> 3.0)
-      traject_plus (~> 2.0)
-      zeitwerk (~> 2.6)
-
 GEM
   remote: https://rubygems.org/
   specs:
@@ -93,6 +79,14 @@ GEM
       public_suffix (>= 2.0.2, < 8.0)
     airbrussh (1.6.2)
       sshkit (>= 1.6.1, != 1.7.0)
+    arclight (2.0.0.rc1)
+      benchmark
+      blacklight (>= 9.0.0, < 10)
+      gretel
+      rails (>= 8.1, < 9)
+      traject (~> 3.0)
+      traject_plus (~> 2.0)
+      zeitwerk (~> 2.6)
     ast (2.4.3)
     base64 (0.3.0)
     bcrypt (3.1.22)
@@ -563,7 +557,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  arclight!
+  arclight (~> 2.0.0.rc1)
   blacklight (~> 9.0)
   blacklight_dynamic_sitemap
   bootsnap
@@ -620,7 +614,7 @@ CHECKSUMS
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
   airbrussh (1.6.2) sha256=3278655b2d957d774589a17e01496149288cbd8f1158b377581d82db006401cc
-  arclight (2.0.0.alpha)
+  arclight (2.0.0.rc1) sha256=b4887993151308932012a06cd545385b664e8e290f979cd8d31ff29849c510eb
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt (3.1.22) sha256=1f0072e88c2d705d94aff7f2c5cb02eb3f1ec4b8368671e19112527489f29032

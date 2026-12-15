@@ -79,8 +79,7 @@ group :deployment do
   gem 'dlss-capistrano'
 end
 
-# TODO: pin to a released 2.0.0 once available
-gem 'arclight', github: 'projectblacklight/arclight', branch: 'main'
+gem 'arclight', '~> 2.0.0.rc1'
 gem "bot_challenge_page", "~> 1.0"
 gem "cssbundling-rails", "~> 1.1"
 gem "devise", "~> 4.8"
