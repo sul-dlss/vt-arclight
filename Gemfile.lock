@@ -1,29 +1,31 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    actioncable (8.0.5.2)
-      actionpack (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    action_text-trix (2.1.21)
+      railties
+    actioncable (8.1.4.1)
+      actionpack (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       nio4r (~> 2.0)
       websocket-driver (>= 0.6.1)
       zeitwerk (~> 2.6)
-    actionmailbox (8.0.5.2)
-      actionpack (= 8.0.5.2)
-      activejob (= 8.0.5.2)
-      activerecord (= 8.0.5.2)
-      activestorage (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    actionmailbox (8.1.4.1)
+      actionpack (= 8.1.4.1)
+      activejob (= 8.1.4.1)
+      activerecord (= 8.1.4.1)
+      activestorage (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       mail (>= 2.8.0)
-    actionmailer (8.0.5.2)
-      actionpack (= 8.0.5.2)
-      actionview (= 8.0.5.2)
-      activejob (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    actionmailer (8.1.4.1)
+      actionpack (= 8.1.4.1)
+      actionview (= 8.1.4.1)
+      activejob (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       mail (>= 2.8.0)
       rails-dom-testing (~> 2.2)
-    actionpack (8.0.5.2)
-      actionview (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    actionpack (8.1.4.1)
+      actionview (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       nokogiri (>= 1.8.5)
       rack (>= 2.2.4)
       rack-session (>= 1.0.1)
@@ -31,42 +33,43 @@ GEM
       rails-dom-testing (~> 2.2)
       rails-html-sanitizer (~> 1.6)
       useragent (~> 0.16)
-    actiontext (8.0.5.2)
-      actionpack (= 8.0.5.2)
-      activerecord (= 8.0.5.2)
-      activestorage (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    actiontext (8.1.4.1)
+      action_text-trix (~> 2.1.15)
+      actionpack (= 8.1.4.1)
+      activerecord (= 8.1.4.1)
+      activestorage (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       globalid (>= 0.6.0)
       nokogiri (>= 1.8.5)
-    actionview (8.0.5.2)
-      activesupport (= 8.0.5.2)
+    actionview (8.1.4.1)
+      activesupport (= 8.1.4.1)
       builder (~> 3.1)
       erubi (~> 1.11)
       rails-dom-testing (~> 2.2)
       rails-html-sanitizer (~> 1.6, >= 1.7.2)
-    activejob (8.0.5.2)
-      activesupport (= 8.0.5.2)
+    activejob (8.1.4.1)
+      activesupport (= 8.1.4.1)
       globalid (>= 0.3.6)
-    activemodel (8.0.5.2)
-      activesupport (= 8.0.5.2)
-    activerecord (8.0.5.2)
-      activemodel (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    activemodel (8.1.4.1)
+      activesupport (= 8.1.4.1)
+    activerecord (8.1.4.1)
+      activemodel (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       timeout (>= 0.4.0)
-    activestorage (8.0.5.2)
-      actionpack (= 8.0.5.2)
-      activejob (= 8.0.5.2)
-      activerecord (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    activestorage (8.1.4.1)
+      actionpack (= 8.1.4.1)
+      activejob (= 8.1.4.1)
+      activerecord (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       marcel (~> 1.0)
-    activesupport (8.0.5.2)
+    activesupport (8.1.4.1)
       base64
-      benchmark (>= 0.3)
       bigdecimal
       concurrent-ruby (~> 1.0, >= 1.3.1)
       connection_pool (>= 2.2.5)
       drb
       i18n (>= 1.6, < 2)
+      json
       logger (>= 1.4.2)
       minitest (>= 5.1)
       securerandom (>= 0.3)
@@ -76,13 +79,14 @@ GEM
       public_suffix (>= 2.0.2, < 8.0)
     airbrussh (1.6.2)
       sshkit (>= 1.6.1, != 1.7.0)
-    arclight (1.6.3)
+    arclight (2.0.0.rc1)
       benchmark
-      blacklight (>= 8.0.0, < 9)
+      blacklight (>= 9.0.0, < 10)
       gretel
-      rails (>= 7.1, < 9)
+      rails (>= 8.1, < 9)
       traject (~> 3.0)
       traject_plus (~> 2.0)
+      zeitwerk (~> 2.6)
     ast (2.4.3)
     base64 (0.3.0)
     bcrypt (3.1.22)
@@ -90,24 +94,23 @@ GEM
     benchmark (0.5.0)
     bigdecimal (4.1.4)
     bindex (0.8.1)
-    blacklight (8.13.0)
+    blacklight (9.3.0)
       globalid
       i18n (>= 1.7.0)
       jbuilder (~> 2.7)
       kaminari (>= 0.15)
       ostruct (>= 0.3.2)
-      rails (>= 6.1, < 9)
-      view_component (>= 2.74, < 5)
+      rails (>= 7.2, < 9)
+      view_component (~> 4.0)
       zeitwerk
     blacklight_dynamic_sitemap (1.0.0)
       blacklight (> 7.0)
       rails
     bootsnap (1.27.0)
       msgpack (~> 1.5)
-    bot_challenge_page (0.4.0)
-      http (~> 5.2)
-      rack-attack (~> 6.7)
-      rails (>= 7.1, < 8.1)
+    bot_challenge_page (1.3.0)
+      http (>= 5.2, < 7)
+      rails (>= 7.1, < 8.2)
     builder (3.3.0)
     capistrano (3.20.1)
       airbrussh (>= 1.0.0)
@@ -178,17 +181,6 @@ GEM
       faraday (>= 1, < 3)
     faraday-net_http (3.5.0)
       net-http (~> 0.5)
-    ffi (1.17.4)
-    ffi (1.17.4-aarch64-linux-gnu)
-    ffi (1.17.4-aarch64-linux-musl)
-    ffi (1.17.4-arm-linux-gnu)
-    ffi (1.17.4-arm-linux-musl)
-    ffi (1.17.4-arm64-darwin)
-    ffi (1.17.4-x86_64-linux-gnu)
-    ffi (1.17.4-x86_64-linux-musl)
-    ffi-compiler (1.4.3)
-      ffi (>= 1.15.5)
-      rake
     globalid (1.5.0)
       activesupport (>= 6.1)
     gretel (5.1.0)
@@ -201,17 +193,14 @@ GEM
       logger
       ostruct
     http-2 (1.3.2)
-    http (5.3.1)
-      addressable (~> 2.8)
+    http (6.0.5)
       http-cookie (~> 1.0)
-      http-form_data (~> 2.2)
-      llhttp-ffi (~> 0.5.0)
+      llhttp (~> 0.6.1)
     http-cookie (1.1.6)
       domain_name (~> 0.5)
-    http-form_data (2.3.0)
     httpclient (2.11.0)
       mutex_m
-    httpx (1.9.4)
+    httpx (1.9.5)
       http-2 (>= 1.3.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
@@ -245,9 +234,7 @@ GEM
     kaminari-core (1.3.3)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
-    llhttp-ffi (0.5.2)
-      ffi-compiler (~> 1.0)
-      rake (~> 13.0)
+    llhttp (0.6.3)
     logger (1.7.0)
     loofah (2.25.3)
       crass (~> 1.0.2)
@@ -347,8 +334,6 @@ GEM
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
-    rack-attack (6.8.0)
-      rack (>= 1.0, < 4)
     rack-session (2.1.2)
       base64 (>= 0.1.0)
       rack (>= 3.0.0)
@@ -356,20 +341,20 @@ GEM
       rack (>= 1.3)
     rackup (2.3.1)
       rack (>= 3)
-    rails (8.0.5.2)
-      actioncable (= 8.0.5.2)
-      actionmailbox (= 8.0.5.2)
-      actionmailer (= 8.0.5.2)
-      actionpack (= 8.0.5.2)
-      actiontext (= 8.0.5.2)
-      actionview (= 8.0.5.2)
-      activejob (= 8.0.5.2)
-      activemodel (= 8.0.5.2)
-      activerecord (= 8.0.5.2)
-      activestorage (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    rails (8.1.4.1)
+      actioncable (= 8.1.4.1)
+      actionmailbox (= 8.1.4.1)
+      actionmailer (= 8.1.4.1)
+      actionpack (= 8.1.4.1)
+      actiontext (= 8.1.4.1)
+      actionview (= 8.1.4.1)
+      activejob (= 8.1.4.1)
+      activemodel (= 8.1.4.1)
+      activerecord (= 8.1.4.1)
+      activestorage (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       bundler (>= 1.15.0)
-      railties (= 8.0.5.2)
+      railties (= 8.1.4.1)
     rails-dom-testing (2.3.0)
       activesupport (>= 5.0.0)
       minitest
@@ -377,9 +362,9 @@ GEM
     rails-html-sanitizer (1.7.2)
       loofah (~> 2.25, >= 2.25.3)
       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
-    railties (8.0.5.2)
-      actionpack (= 8.0.5.2)
-      activesupport (= 8.0.5.2)
+    railties (8.1.4.1)
+      actionpack (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
       irb (~> 1.13)
       rackup (>= 1.0.0)
       rake (>= 12.2)
@@ -572,11 +557,11 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  arclight (>= 1.1.3, < 2.0)
-  blacklight (~> 8.2)
+  arclight (~> 2.0.0.rc1)
+  blacklight (~> 9.0)
   blacklight_dynamic_sitemap
   bootsnap
-  bot_challenge_page (~> 0.4.0)
+  bot_challenge_page (~> 1.0)
   capistrano-passenger
   capistrano-rails
   capybara
@@ -594,7 +579,7 @@ DEPENDENCIES
   pg (~> 1.4)
   propshaft (~> 0.6.4)
   puma (~> 6.0)
-  rails (~> 8.0.2)
+  rails (~> 8.1.0)
   recaptcha (~> 5.12)
   redis (>= 4.0.1)
   rsolr (>= 1.0, < 3)
@@ -615,20 +600,21 @@ DEPENDENCIES
   webmock
 
 CHECKSUMS
-  actioncable (8.0.5.2) sha256=6841f8f3e2e605b8ac95369cbcd5a323ebc4b399e65b60fba309ec6e16b22b76
-  actionmailbox (8.0.5.2) sha256=45fa1d741696c0939d3724b660286f247fd1b676e084b22e68cb22c38486b78c
-  actionmailer (8.0.5.2) sha256=b3a86551c40a67ce00349573d83a60588a92a404d850bc3541b58cdfe831da9e
-  actionpack (8.0.5.2) sha256=5b96a0a841192954151047b4f6e8d992d56f767922e53b9e2c94449a26aebd61
-  actiontext (8.0.5.2) sha256=de4f3d9faea828f56be86dd48ade24d5f87b0318f0282fcdab338b754d4ad7f1
-  actionview (8.0.5.2) sha256=8bba8b4a165a555eda0d9bf1c035de0644a77b6700fc5f214a7c0f75ae241cab
-  activejob (8.0.5.2) sha256=7360cc455bd78d5f215ffaa062b229ac68bf8ba41c963d96a919ebc5f0e3618e
-  activemodel (8.0.5.2) sha256=8aabf86d1dc1516f47329d0cc8d61dea2af9652606e1bbfa467558bef615f375
-  activerecord (8.0.5.2) sha256=f2abc9288493a2ca9617a2287c229daad425d2eeb74f44027a8cdb3b46055d14
-  activestorage (8.0.5.2) sha256=556c548b9b0ae5ddc3ec4e5278c065cb48d0fa5ca93c1f2a020e484b8e4c1d44
-  activesupport (8.0.5.2) sha256=673acec3133cc8108a03d5ae0e3a9d0f5c7f818d02db33bcfed527a6c57bcdd1
+  action_text-trix (2.1.21) sha256=819376b7972a2f6a94263b66aa9199efd16a1349999aefb83ca691cb33dca982
+  actioncable (8.1.4.1) sha256=007670f7297973e94809e9f32a56624a7aa60b6e9d6696cd078064ce86d1c7fc
+  actionmailbox (8.1.4.1) sha256=18b43dd842bf3a3e31b8e38b7917c21e48c128fc8b263c893481cc66ee1a8f78
+  actionmailer (8.1.4.1) sha256=a7b71dedf744e48dd6751e97350634edce9a2f7beeceac332dcccb91729ad066
+  actionpack (8.1.4.1) sha256=8c6f2e7cbd2653ef0539bde1ff20eb3e2e264e366affe56f0ba7f06d3670cb4b
+  actiontext (8.1.4.1) sha256=fb59611dc16e2b6bbfcec66793acfae6cdd64b1e35ef3f9175424f31e62c38da
+  actionview (8.1.4.1) sha256=d25b4d9cf8d0c0195ffcfe8b2cf3fcbe6fea54fd7c17f1a9cb8182881463f12b
+  activejob (8.1.4.1) sha256=82c4c9311ea1016d5f7f134a0c5f9b6527cad5a6237f5f3f60aa17984ef36229
+  activemodel (8.1.4.1) sha256=063caf105372fbc98b2d789e4be23de63ac5c043f7d9330f04e2caddb7012805
+  activerecord (8.1.4.1) sha256=bd65599ca0b5d210937f835d42c7aff69d271741c75aab022730be6cbce67e87
+  activestorage (8.1.4.1) sha256=0f4e2f114f3584723a80a2c089aacc6170e765a0b2c385c9782e26ed78f05c66
+  activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
   airbrussh (1.6.2) sha256=3278655b2d957d774589a17e01496149288cbd8f1158b377581d82db006401cc
-  arclight (1.6.3) sha256=e0975876906702531a85d15851997a8f5f7f8a50fc59ef96813ac1ec66364905
+  arclight (2.0.0.rc1) sha256=b4887993151308932012a06cd545385b664e8e290f979cd8d31ff29849c510eb
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt (3.1.22) sha256=1f0072e88c2d705d94aff7f2c5cb02eb3f1ec4b8368671e19112527489f29032
@@ -636,10 +622,10 @@ CHECKSUMS
   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
   bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   bindex (0.8.1) sha256=7b1ecc9dc539ed8bccfc8cb4d2732046227b09d6f37582ff12e50a5047ceb17e
-  blacklight (8.13.0) sha256=e5d0901f95cf96215988b0d3194e146e37981902b368e4b196b7df5601998681
+  blacklight (9.3.0) sha256=b181085482848a52edfc28749d14d59425dc0c7bde867c74bc6c4d7a85908df2
   blacklight_dynamic_sitemap (1.0.0) sha256=ebf43b006a87193a74c0f745df9571403fa988c1b342ae1c0b7c394b398bf613
   bootsnap (1.27.0) sha256=f36ce46cec20832af8b3896da403e26d5784dd744bc9491a94f9e32f3920405e
-  bot_challenge_page (0.4.0) sha256=98eb43d27e3e315a4345494a05c7b64d2dbfd16b6026fac0dc3f8932ceac7d63
+  bot_challenge_page (1.3.0) sha256=5208e03bae95335d19026e897a4f2737a6933dc02fe190ff055801f2e85be59a
   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
   bundler (4.1.2) sha256=00d5414102213caaae7b4ab058d4b921a27351ac3b87acdb261817f6dccbb667
   capistrano (3.20.1) sha256=b0d54ba5cf49bb194998bf6b427e889aa36ed05f545ecf7cc37acb9d529e9ae9
@@ -671,26 +657,16 @@ CHECKSUMS
   faraday (2.16.0) sha256=61129eff2d33a61d95d659de0abc553f53a9b9cca876495498a8b1ed711666a6
   faraday-follow_redirects (0.5.0) sha256=5cde93c894b30943a5d2b93c2fe9284216a6b756f7af406a1e55f211d97d10ad
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
-  ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
-  ffi (1.17.4-aarch64-linux-gnu) sha256=b208f06f91ffd8f5e1193da3cae3d2ccfc27fc36fba577baf698d26d91c080df
-  ffi (1.17.4-aarch64-linux-musl) sha256=9286b7a615f2676245283aef0a0a3b475ae3aae2bb5448baace630bb77b91f39
-  ffi (1.17.4-arm-linux-gnu) sha256=d6dbddf7cb77bf955411af5f187a65b8cd378cb003c15c05697f5feee1cb1564
-  ffi (1.17.4-arm-linux-musl) sha256=9d4838ded0465bef6e2426935f6bcc93134b6616785a84ffd2a3d82bc3cf6f95
-  ffi (1.17.4-arm64-darwin) sha256=19071aaf1419251b0a46852abf960e77330a3b334d13a4ab51d58b31a937001b
-  ffi (1.17.4-x86_64-linux-gnu) sha256=9d3db14c2eae074b382fa9c083fe95aec6e0a1451da249eab096c34002bc752d
-  ffi (1.17.4-x86_64-linux-musl) sha256=3fdf9888483de005f8ef8d1cf2d3b20d86626af206cbf780f6a6a12439a9c49e
-  ffi-compiler (1.4.3) sha256=51dc46db54d87753c6facdcde695e6850c5d7cf986ae9dd33246cb486478f343
   globalid (1.5.0) sha256=2b38ddb12f0765feba4a38b71032d8917ee341aaec0931f5d362eb5b192de4a3
   gretel (5.1.0) sha256=7324d255dca34b8997cba2d207f29c11b9cdbd4e72bd5d6392cf67da46b9cdaf
   hashdiff (1.3.0) sha256=0b6724b8f3fef3961acc09489b175698ce0b7fd22c9cc5aa559d280cc6b65649
   hashie (6.0.0) sha256=0896391e9fc7a259bfe02abbb1a026b3e142e2f464e10255261d50a0eda18e3e
   honeybadger (5.30.0) sha256=cb7073b79900c8337e38154db11190a34b062b66589e5bd1fa48494da29cbdbf
-  http (5.3.1) sha256=c50802d8e9be3926cb84ac3b36d1a31fbbac383bc4cbecdce9053cb604231d7d
+  http (6.0.5) sha256=24f8c2bd8269392478f986bdd93e2df411a20aa5f673c56228883ba22f4b0ec5
   http-2 (1.3.2) sha256=6d02fcd67b92980d325b72d2d9c349c80fba49a0c363b0e0e35001b1c040578d
   http-cookie (1.1.6) sha256=ba4b82be64de61dc281243dac70e3c382c45142f20268ed9276a3670c93feaa9
-  http-form_data (2.3.0) sha256=cc4eeb1361d9876821e31d7b1cf0b68f1cf874b201d27903480479d86448a5f3
   httpclient (2.11.0) sha256=9ebadb93fa2815f1916932546db49dc03e85902af04deb2c4a6ddf7bbd54ea89
-  httpx (1.9.4) sha256=0a44eaaaddfae00dbf36c58d0b75d3f0d02148fbcc1d5868a080bd05eb132bad
+  httpx (1.9.5) sha256=c21b8c8f2f5dffcb22a4cd42de79263e1f17b70cb96cc57b083cde40bc1ddb0a
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   importmap-rails (2.2.3) sha256=7101be2a4dc97cf1558fb8f573a718404c5f6bcfe94f304bf1f39e444feeb16a
   io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
@@ -704,7 +680,7 @@ CHECKSUMS
   kaminari-core (1.3.3) sha256=3120cbe13f41872a60a9019756a4d957c346d497938efd6c1e560b30c36c95f4
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
-  llhttp-ffi (0.5.2) sha256=95198375979a7db42407badd5539b68b5966c01dcba9372e3b15fafaf48c01cb
+  llhttp (0.6.3) sha256=9f1dc5e7e183db31de2c737a5a8f84cc4fec89b8995ff2d2224dafc93fed1de2
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
   loofah (2.25.3) sha256=545f14eef0cc2a7de80df560530d593232b7c07e515c5c4e37532d9cb5b0185c
   mail (2.9.1) sha256=06574eca475253d6c18145dd70af80d0eb970182d55053497c5f4d797ea160e8
@@ -763,14 +739,13 @@ CHECKSUMS
   puma (6.6.1) sha256=b9b56e4a4ea75d1bfa6d9e1972ee2c9f43d0883f011826d914e8e37b3694ea1e
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
   rack (3.2.9) sha256=8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc
-  rack-attack (6.8.0) sha256=f2499fdebf85bcc05573a22dff57d24305ac14ec2e4156cd3c28d47cafeeecf2
   rack-session (2.1.2) sha256=595434f8c0c3473ae7d7ac56ecda6cc6dfd9d37c0b2b5255330aa1576967ffe8
   rack-test (2.3.0) sha256=b118d177cc002c572fc1b6fd8d19c9ed5881a36e8d6f689f9e618f9f861241e8
   rackup (2.3.1) sha256=6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868
-  rails (8.0.5.2) sha256=84bf06f0b96ebf625f4d120caa9c660f8fd09b3146acc1542679713b2cdda90a
+  rails (8.1.4.1) sha256=365c3a0ad2713bd6e60628e5e826622d4ca8dee60b5a7e560e9b20844e9650bc
   rails-dom-testing (2.3.0) sha256=8acc7953a7b911ca44588bf08737bc16719f431a1cc3091a292bca7317925c1d
   rails-html-sanitizer (1.7.2) sha256=a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424
-  railties (8.0.5.2) sha256=4b43a2c134a1b9887dd9ef659c71f61e8376d18a8fc52a09471979666b919fa6
+  railties (8.1.4.1) sha256=ff2ef4b5a62cbc89811f88be11c776e2ed71b14dd012eae6a494d37994aa9782
   rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
   rbs (4.3.0) sha256=b8d2b93b10b13599251ffc47545773b10856ca42be83b1339c743e28ed4c9ee0

@@ -12,6 +12,7 @@ RSpec.describe "The collection page" do
     SolrDocument.new(id: 'mt839rq8746',
                      timestamp: 2.days.ago.iso8601,
                      level_ssm: ['collection'],
+                     component_level_isim: [0],
                      repository_ssm: ['International Court of Justice'],
                      ead_ssi: "mt839rq8746",
                      '_root_' => 'mt839rq8746')

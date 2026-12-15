@@ -14,6 +14,7 @@ AllCops:
     - db/schema.rb
     - db/migrate/**/*
     - vendor/bundle/**/*
+    - node_modules/**/*
 
 Style/Documentation:
   Exclude:

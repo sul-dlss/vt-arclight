@@ -5,6 +5,6 @@
   <%= label %>
   <button class="btn btn-link full-text-expand collapsed ps-0" type="button" data-bs-toggle="collapse" data-bs-target="#<%= key %>" aria-expanded="false" aria-controls="<%= key %>"><span class="visually-hidden">expand</span></button>
   <div id="<%= key %>" class="full-text-snippet collapse">
-    <%= @field.render %>
+    <%= safe_join(render_field_values) %>
   </div>
 </div>
